@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Masterclass | Arshi Irum</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --accent: #38bdf8;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* Hero Section */
+        header {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at top right, #1e293b, #0f172a);
+            text-align: center;
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -2px;
+        }
+
+        .school-badge {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            border: 1px solid var(--accent);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: -100px auto 50px;
+            padding: 20px;
+        }
+
+        section {
+            background: var(--card-bg);
+            padding: 40px;
+            margin-bottom: 30px;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-top: 0;
+            color: var(--accent);
+        }
+
+        /* Grid for SQL Types */
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .type-card {
+            background: rgba(255,255,255,0.03);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        .type-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.08);
+            border-color: var(--accent);
+        }
+
+        .type-card h3 {
+            margin: 0;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        /* Code Blocks */
+        code {
+            background: #000;
+            display: block;
+            padding: 15px;
+            border-radius: 10px;
+            color: #7dd3fc;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            border-left: 4px solid var(--accent);
+        }
+
+        /* Modern Quiz */
+        .quiz-option {
+            background: rgba(255,255,255,0.05);
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: block;
+        }
+
+        .quiz-option:hover {
+            background: rgba(56, 189, 248, 0.2);
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+            accent-color: var(--accent);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: none;
+            background: var(--gradient);
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+            transform: scale(1.02);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        #result {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            color: #4ade80;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="school-badge">Pt.l.s.Jha Govt. Model High School</div>
+    <h1>Unlocking SQL</h1>
+    <p style="color: var(--text-dim); font-size: 1.2rem;">The Language of Data, simplified.</p>
+    <p>Created by <strong>Arshi Irum</strong></p>
+</header>
+
+<div class="container">
+
+    <section>
+        <h2>01. What is SQL?</h2>
+        <p>SQL (Structured Query Language) is the global standard for managing and manipulating databases. It allows you to talk to a database to retrieve specific information in seconds.</p>
+        <p style="color: var(--text-dim);">Basically, if data is the king, SQL is the personal assistant that finds anything the king asks for.</p>
+    </section>
+
+    <section>
+        <h2>02. Categories of SQL</h2>
+        <div class="types-grid">
+            <div class="type-card">
+                <h3>DDL</h3>
+                <p style="font-size: 0.8rem;">Data Definition<br>(CREATE, ALTER)</p>
+            </div>
+            <div class="type-card">
+                <h3>DML</h3>
+                <p style="font-size: 0.8rem;">Data Manipulation<br>(INSERT, UPDATE)</p>
+            </div>
+            <div class="type-card">
+                <h3>DQL</h3>
+                <p style="font-size: 0.8rem;">Data Querying<br>(SELECT)</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>03. Core Commands</h2>
+        <p>To see all students in your school record:</p>
+        <code>SELECT * FROM Students;</code>
+        
+        <p>To add a new record:</p>
+        <code>INSERT INTO Students (name, school) VALUES ('Arshi', 'Pt.l.s.Jha');</code>
+    </section>
+
+    <section>
+        <h2>04. Knowledge Check</h2>
+        <div id="quiz">
+            <p><strong>What command is used to delete data?</strong></p>
+            <label class="quiz-option">
+                <input type="radio" name="sql_q" value="wrong"> REMOVE
+            </label>
+            <label class="quiz-option">
+                <input type="radio" name="sql_q" value="correct"> DELETE
+            </label>
+            <label class="quiz-option">
+                <input type="radio" name="sql_q" value="wrong"> ERASE
+            </label>
+            <button onclick="checkAnswer()">Submit Final Answer</button>
+            <p id="result"></p>
+        </div>
+    </section>
+
+    <footer>
+        <p>School Project &bull; Arshi Irum &bull; 2024</p>
+    </footer>
+</div>
+
+<script>
+    function checkAnswer() {
+        const selected = document.querySelector('input[name="sql_q"]:checked');
+        const result = document.getElementById('result');
+        
+        if (!selected) {
+            result.style.color = "#fbbf24";
+            result.innerText = "Please select an answer!";
+            return;
+        }
+
+        if (selected.value === "correct") {
+            result.style.color = "#4ade80";
+            result.innerText = "Correct! You're a SQL Pro. 🎉";
+        } else {
+            result.style.color = "#f87171";
+            result.innerText = "Try again! Hint: It starts with 'D'.";
+        }
+    }
+</script>
+
+</body>
+</html>
